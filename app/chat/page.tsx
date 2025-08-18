@@ -78,8 +78,8 @@ export default function ChatPage() {
   }
 
   return (
-    <main className="grid grid-cols-12 h-[calc(100vh-48px)]">
-      <aside className="col-span-4 border-r bg-white dark:bg-gray-800 p-3 overflow-y-auto">
+    <main className="grid grid-cols-12 h-[calc(100vh-120px)] gap-0 rounded-xl overflow-hidden shadow-lg bg-white dark:bg-gray-950 border border-gray-200 dark:border-gray-800">
+      <aside className="col-span-4 border-r border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 p-4 overflow-y-auto">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-semibold">Inbox</h2>
           <button className="border px-2 py-1 rounded text-sm" onClick={createThread}>New</button>
@@ -88,7 +88,7 @@ export default function ChatPage() {
           {(threads || []).map((t: any) => (
             <li key={t._id}>
               <button onClick={() => openThread(t._id)}
-                      className={`w-full text-left p-2 rounded border dark:border-gray-700 ${activeId===t._id?'bg-gray-100 dark:bg-gray-700':''}`}>
+                      className={`w-full text-left p-3 rounded-lg transition shadow-sm border border-transparent hover:border-gray-200 dark:hover:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-900 ${activeId===t._id?'bg-gray-100 dark:bg-gray-900':'bg-white dark:bg-gray-950'}`}>
                 <div className="flex items-center justify-between">
                   <span className="font-medium">{t.topic || 'Conversation'}</span>
                   {t.unreadCount > 0 && <span className="text-xs bg-black text-white rounded-full px-2 py-0.5">{t.unreadCount}</span>}
@@ -100,26 +100,26 @@ export default function ChatPage() {
         </ul>
       </aside>
 
-      <section className="col-span-8 flex flex-col">
+      <section className="col-span-8 flex flex-col bg-gray-50 dark:bg-gray-900">
         {activeId ? (
           <div className="flex flex-col h-full">
             <div className="flex-1 overflow-y-auto p-4 space-y-2">
               {messages.map((m) => (
-                <div key={m._id} className={`max-w-[75%] p-2 rounded ${m.sender === user?.id ? 'bg-gray-200 dark:bg-gray-700 ml-auto' : 'bg-white dark:bg-gray-800 border dark:border-gray-700'}`}>
+                <div key={m._id} className={`max-w-[70%] px-4 py-2 rounded-2xl shadow-sm animate-fadeInUp ${m.sender===user?.id ? 'ml-auto bg-blue-600 text-white rounded-br-none' : 'mr-auto bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-gray-100 rounded-bl-none'}`}>
                   <div className="text-sm">{m.body}</div>
                   <div className="text-[10px] opacity-70">{m.createdAt ? format(new Date(m.createdAt), 'p') : ''}</div>
                 </div>
               ))}
-              {typing && <div className="text-xs text-gray-500">Someone is typing…</div>}
+              {typing && <div className="text-xs text-gray-500 dark:text-gray-400 px-2 py-1">Someone is typing…</div>}
               <div ref={bottomRef} />
             </div>
-            <div className="p-3 border-t dark:border-gray-700 flex gap-2">
+            <div className="p-3 border-t dark:border-gray-800 flex gap-2 sticky bottom-0 bg-white/90 dark:bg-gray-900/90 backdrop-blur">
               <input className="flex-1 border rounded p-2 dark:bg-gray-900 dark:border-gray-700" value={input} onChange={handleTyping} placeholder="Type a message..." />
-              <button className="border px-3 py-2 rounded" onClick={send}>Send</button>
+              <button className="px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition" onClick={send}>Send</button>
             </div>
           </div>
         ) : (
-          <div className="grid place-items-center h-full text-gray-500">Select a conversation or create a new one.</div>
+          <div className="grid place-items-center h-full text-gray-400 dark:text-gray-500">Select a conversation or create a new one.</div>
         )}
       </section>
     </main>

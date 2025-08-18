@@ -2,3 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 :root { color-scheme: light dark; }
+
+
+/* Smooth scroll & nicer scrollbars */
+html { scroll-behavior: smooth; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { border-radius: 9999px; background: rgba(100,100,100,0.35); }
+::-webkit-scrollbar-thumb:hover { background: rgba(100,100,100,0.55); }
+
+/* Simple fade-in animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fadeInUp { animation: fadeInUp .2s ease-out; }
